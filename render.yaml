@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: thazh-social-websocket
+    env: node
+    region: singapore
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_HOST
+        value: mysql-thazh-social.alwaysdata.net
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_NAME
+        value: thazh-social_dtest
+      - key: ALLOWED_ORIGINS
+        value: https://yourdomain.com
+    healthCheckPath: /health
